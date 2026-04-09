@@ -1,65 +1,145 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const sections = [
+  {
+    href: "/health",
+    emoji: "🩺",
+    title: "Health Hub",
+    desc: "What your poop is really telling you. Bristol chart, poop color guide, gut health deep-dives.",
+    color: "from-emerald-500/20 to-teal-500/10 border-emerald-500/30",
+    label: "text-emerald-400",
+  },
+  {
+    href: "/funny",
+    emoji: "😂",
+    title: "Poop Humor",
+    desc: "Quizzes, memes, horoscopes, and the weekly Shitter of the Week award.",
+    color: "from-yellow-500/20 to-amber-500/10 border-yellow-500/30",
+    label: "text-yellow-400",
+  },
+  {
+    href: "/gear",
+    emoji: "🪠",
+    title: "Gear Reviews",
+    desc: "Bidets, toilet paper, Squatty Potty, smart toilets. We test so you don't have to.",
+    color: "from-blue-500/20 to-cyan-500/10 border-blue-500/30",
+    label: "text-blue-400",
+  },
+  {
+    href: "/community",
+    emoji: "🏆",
+    title: "Community",
+    desc: "Anonymous confessions, Golden Plop awards, the global poop map, and poop art.",
+    color: "from-purple-500/20 to-violet-500/10 border-purple-500/30",
+    label: "text-purple-400",
+  },
+  {
+    href: "/tracker",
+    emoji: "📊",
+    title: "Log Your Log",
+    desc: "Track your daily deposits. Build streaks. Understand your gut over time.",
+    color: "from-pink-500/20 to-rose-500/10 border-pink-500/30",
+    label: "text-pink-400",
+  },
+  {
+    href: "/adults",
+    emoji: "🔞",
+    title: "Adults Only",
+    desc: "Age-gated section. You know what you're here for.",
+    color: "from-red-500/20 to-orange-500/10 border-red-500/30",
+    label: "text-red-400",
+  },
+];
+
+const trending = [
+  { emoji: "💛", title: "What yellow poop means (and when to panic)", href: "/health/poop-colors" },
+  { emoji: "😂", title: "What your poop shape says about your personality", href: "/funny/poop-personality-quiz" },
+  { emoji: "🚿", title: "We tested 11 bidets. Here's the one worth buying.", href: "/gear/bidet-reviews" },
+  { emoji: "📖", title: "This week's Shitter of the Week is unhinged", href: "/community" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="max-w-6xl mx-auto px-4 py-16">
+      {/* Hero */}
+      <div className="text-center mb-20">
+        <div className="text-8xl mb-6 inline-block" style={{ animation: "bounce 1s infinite" }}>💩</div>
+        <h1 className="text-5xl md:text-7xl font-black mb-4">
+          <span className="gradient-text">pooping.com</span>
+        </h1>
+        <p className="text-2xl md:text-3xl font-bold text-white/80 mb-3">
+          Everyone does it.
+        </p>
+        <p className="text-lg text-white/50 max-w-xl mx-auto mb-8">
+          The internet&apos;s home for #2. Health, humor, gear, and community for every bathroom moment.
+        </p>
+        <div className="flex flex-wrap gap-3 justify-center">
+          <Link
+            href="/tracker"
+            className="px-6 py-3 rounded-full bg-amber-500 text-black font-bold text-sm hover:bg-amber-400 transition-colors"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Log Your Log
+          </Link>
+          <Link
+            href="/funny"
+            className="px-6 py-3 rounded-full bg-white/10 text-white font-bold text-sm hover:bg-white/20 transition-colors"
           >
-            Documentation
-          </a>
+            Take the Poop Quiz
+          </Link>
         </div>
-      </main>
+      </div>
+
+      {/* Trending */}
+      <section className="mb-20">
+        <h2 className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-4">Trending now</h2>
+        <div className="grid sm:grid-cols-2 gap-3">
+          {trending.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex items-center gap-3 p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors card-hover"
+            >
+              <span className="text-2xl">{item.emoji}</span>
+              <span className="text-sm font-medium text-white/80">{item.title}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Section Grid */}
+      <section className="mb-20">
+        <h2 className="text-xs font-bold uppercase tracking-widest text-white/40 mb-6">Explore</h2>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {sections.map((s) => (
+            <Link
+              key={s.href}
+              href={s.href}
+              className={`p-6 rounded-2xl bg-gradient-to-br border card-hover ${s.color}`}
+            >
+              <div className="text-4xl mb-3">{s.emoji}</div>
+              <h3 className={`text-lg font-bold mb-2 ${s.label}`}>{s.title}</h3>
+              <p className="text-sm text-white/50 leading-relaxed">{s.desc}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Stat Bar */}
+      <section className="rounded-2xl bg-white/5 border border-white/10 p-8 text-center">
+        <p className="text-white/40 text-sm mb-4 uppercase tracking-widest font-bold">By the numbers</p>
+        <div className="grid grid-cols-3 gap-4">
+          {[
+            { value: "7–10x", label: "Times you poop per week (avg)" },
+            { value: "1 year", label: "Spent on the toilet in a lifetime" },
+            { value: "100T", label: "Gut bacteria in your body" },
+          ].map((stat) => (
+            <div key={stat.label}>
+              <div className="text-3xl font-black text-amber-400">{stat.value}</div>
+              <div className="text-xs text-white/40 mt-1">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
